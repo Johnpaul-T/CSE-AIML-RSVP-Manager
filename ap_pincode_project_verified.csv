@@ -1,0 +1,56 @@
+# Java
+*.class
+*.jar
+*.log
+*.ctxt
+.mtj.tmp/
+
+# Gradle
+.gradle/
+build/
+*.gradle
+
+# Maven
+target/
+pom.xml.tag
+pom.xml.asc
+pom.xml.releaseBackup
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+*.iws
+
+# OS
+.DS_Store
+Thumbs.db
+.Thumbs.db
+.directory
+.~*
+
+# Build artifacts
+bin/
+out/
+*.o
+*.so
+*.dylib
+*.dll
+*.exe
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+*~
+
+# IDE folders
+.settings/
+.eclipse/
+.project
+.classpath
+
+# Maven
+.m2/

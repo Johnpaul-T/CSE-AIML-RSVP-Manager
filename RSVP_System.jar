@@ -1,0 +1,364 @@
+# RSVP Event Registration System
+
+## 📋 Project Overview
+
+The **RSVP Event Registration System** is a professional Java-based desktop application designed for managing event registrations across multiple participant categories: **Students**, **Faculty**, and **Guests**. Built with Java Swing GUI framework, it provides an intuitive interface for registration, real-time data validation, and attendance tracking with comprehensive analytics.
+
+This system is specifically designed for the **CSE (AI & ML) Department** at **RGMCET, Nandyal**, supporting academic events with a database of 248 students, 32 faculty members, and 1260+ locations.
+
+---
+
+## ✨ Key Features
+
+### 1. **Multi-Role Registration System**
+- Supports three participant categories: **Student**, **Staff**, and **Guest**
+- Role-specific form fields that dynamically adjust based on selection
+- Real-time validation and error handling
+
+### 2. **Intelligent Auto-Fill Lookup**
+- **Student Lookup**: Register number-based database search with fuzzy matching
+- **Faculty Search**: Name and phone-based lookup with instant auto-population
+- **Database Integration**: CSV-based student and faculty records management
+
+### 3. **Location & Address Management**
+- PIN code-based address validation system
+- Automatic population of village, mandal, and district information
+- Dropdown selection for accurate geographic classification
+- Support for 1260+ locations across AP
+
+### 4. **Admin Dashboard & Analytics**
+- Secure password-protected administrator panel
+- Real-time statistics dashboard showing:
+  - Participant distribution by role (Students, Staff, Guests)
+  - Gender distribution (Male, Female, Other)
+  - Attendance tracking (Present, Absent, Pending)
+- Visual bar charts for quick data interpretation
+
+### 5. **Data Management & Reporting**
+- CSV export functionality for registrations
+- Timestamp-based event logging
+- Tabular view with sorting and filtering
+- Duplicate registration prevention
+- Status tracking and attendance management
+
+---
+
+## 🏗️ System Architecture - 5 Core Modules
+
+### **Module 1: Registration Module**
+Handles participant registration with comprehensive validation:
+- **Functionality**: Dynamic form generation based on selected role
+- **Validation**: Phone number (10 digits), Register numbers (fuzzy match), PIN codes (6 digits)
+- **Duplicate Prevention**: Checks existing records before confirmation
+- **User Feedback**: Real-time validation messages and status indicators
+- **Classes**: `SwingApp.java` (registration form logic)
+
+### **Module 2: Data Lookup Module**
+Manages intelligent database search and auto-fill:
+- **Student Search**: Register number matching with last 4 digits support
+- **Faculty Search**: Name and phone number based search with partial matching
+- **Data Mapping**: Maps database records to form fields automatically
+- **Search Algorithm**: Implements multiple search patterns for flexibility
+- **Classes**: `SwingApp.java` (findStudent, findFaculty methods)
+
+### **Module 3: Location & Address Module**
+Implements PIN code-based address validation:
+- **PIN Code Lookup**: 6-digit PIN code verification against location database
+- **Auto-Population**: Automatically fills village, mandal, and district
+- **Village Selection**: Dropdown list of all villages for selected PIN code
+- **Database**: Manages 1260+ locations with hierarchy structure
+- **Classes**: `SwingApp.java` (doPinLookup method)
+
+### **Module 4: Admin & Analytics Module**
+Provides secure administrative interface with real-time statistics:
+- **Authentication**: Username/password based access control
+- **Statistics Dashboard**: 
+  - Role-wise distribution (Students, Staff, Guests)
+  - Gender-wise breakdown with visual charts
+  - Attendance statistics (Present, Absent, Pending)
+- **Data Visualization**: Graphics2D bar charts for trend analysis
+- **Classes**: `SwingApp.java` (buildAdmin, drawStats methods)
+
+### **Module 5: Data Management & Export Module**
+Handles data persistence and reporting:
+- **CSV Export**: Generates RSVP_Report.csv with all registrations
+- **Data Filtering**: Export by participant role
+- **Timestamp Logging**: Records registration time and status
+- **Backup**: Supports data persistence across sessions
+- **Classes**: `SwingApp.java` (saveData, exportData methods)
+
+---
+
+## 🛠️ Technology Stack
+
+| Layer | Technology |
+|-------|-----------|
+| **Frontend** | Java Swing GUI |
+| **Backend** | Core Java (Java 8+) |
+| **Data Storage** | CSV Files |
+| **Design Pattern** | Model-View-Controller (MVC) |
+| **Build Tool** | JavaC, JAR |
+
+---
+
+## 📁 Project Structure
+
+```
+CSE-AIML-RSVP-Manager/
+├── index.html                          # GitHub Pages landing page
+├── style.css                           # Web design stylesheet
+├── README.md                           # Project documentation
+├── RSVP_System.jar                     # Executable JAR file
+├── src/                                # Java source code
+│   ├── App.java                        # Main entry point
+│   ├── SwingApp.java                   # GUI & core logic (1200+ lines)
+│   └── Guest.java                      # Data model class
+├── data/
+│   ├── ap_pincode_project_verified.csv # Location database (1260+ locations)
+│   ├── cse_aiml_students_24.csv        # Student records (248 students)
+│   └── cse_aiml_faculty_full.csv       # Faculty records (32 faculty)
+└── screenshots/                        # Application screenshots (optional)
+```
+
+---
+
+## 🚀 How to Run
+
+### Prerequisites
+- **Java Runtime Environment (JRE)** 8 or later
+- **Operating System**: Windows, macOS, or Linux
+- **Disk Space**: ~5 MB for application + data files
+
+### Quick Start (Using JAR)
+
+1. **Download/Clone Repository**
+   ```bash
+   git clone https://github.com/yourusername/CSE-AIML-RSVP-Manager.git
+   cd CSE-AIML-RSVP-Manager
+   ```
+
+2. **Run the Application**
+   ```bash
+   java -jar RSVP_System.jar
+   ```
+
+The application will launch with the registration form interface.
+
+### Compile from Source
+
+If you prefer to compile from source code:
+
+```bash
+# Create bin directory
+mkdir bin
+
+# Compile Java files
+javac -d bin src/App.java src/SwingApp.java src/Guest.java
+
+# Run the application
+java -cp bin com.rsvp.SwingApp
+```
+
+---
+
+## 🔐 Admin Access
+
+The system includes a secure admin portal for viewing statistics and managing data:
+
+- **Button**: Click "Access Admin Portal" on the registration form
+- **Username**: `John paul`
+- **Password**: `Johnpaul@26`
+- **Access Level**: Full database access, statistics viewing, and data export
+
+### Admin Features
+- View real-time registration statistics
+- Filter registrations by role (Students/Staff/Guests)
+- Export data to CSV format
+- Track attendance status
+- Generate reports
+
+---
+
+## 📊 Database Structure
+
+### Student Records (248 entries)
+- Registration Number
+- Branch (CSE-AIML)
+- Name
+- Gender
+- Phone Number
+- Address
+- Department
+
+### Faculty Records (32 entries)
+- Name
+- Designation
+- Gender
+- Address
+- Qualification
+- Department
+- Phone Number
+
+### Location Database (1260+ entries)
+- PIN Code (6 digits)
+- Village/Town
+- Mandal/Block
+- District
+- State (Andhra Pradesh)
+
+---
+
+## 🎨 User Interface Features
+
+### Registration Form
+- **Clean, professional design** with Segoe UI typography
+- **Color-coded validation** messages (green for success, red for errors)
+- **Real-time feedback** as users enter data
+- **Responsive layout** that adapts to window resizing
+- **Auto-fit form fields** for better data visibility
+
+### Admin Dashboard
+- **Statistics Panel** with visual bar charts
+- **Tabbed Interface** for filtering by role
+- **Sortable Tables** with row selection
+- **Search Functionality** for quick data lookup
+
+---
+
+## 📝 Sample Registration Scenarios
+
+### Student Registration
+```
+Role: Student
+Register No: 24091A3366 (or 3366)
+→ Auto-fills: Name, Branch, Gender, Phone, Address
+Phone Validation: 10 digits
+Address: Auto-populated from database
+```
+
+### Faculty Registration
+```
+Role: Staff
+Faculty Lookup: Type name or phone
+→ Auto-fills: Name, Designation, Department, Qualification
+Phone: Auto-populated from database
+```
+
+### Guest Registration
+```
+Role: Guest
+PIN Code: 6-digit postal code (e.g., 518002)
+→ Auto-fills: Village, Mandal, District
+Village: Select from dropdown
+```
+
+---
+
+## 🔄 Data Flow & Workflow
+
+```
+User Input → Validation → Database Lookup → Auto-Fill → Confirmation → Storage
+     ↓                              ↓
+ Real-time Error Messages    Duplicate Check
+```
+
+1. User selects role (Student/Staff/Guest)
+2. Form updates with role-specific fields
+3. User enters primary identifier (Reg No / Faculty Name / PIN)
+4. System performs database lookup
+5. Related fields auto-populate
+6. User reviews and confirms registration
+7. Data saved to CSV with timestamp
+8. Admin views statistics in real-time
+
+---
+
+## 📤 Data Export
+
+The system generates `RSVP_Report.csv` with the following columns:
+```
+Name | Role | Register No | Branch | Gender | Phone | Address | Attended | Attended At | Status | Timestamp
+```
+
+---
+
+## 🐛 Known Limitations & Future Enhancements
+
+### Current Version
+- ✅ CSV-based database (no SQL required)
+- ✅ Desktop GUI only (no web interface)
+- ✅ Single-file deployment JAR
+
+### Future Enhancements
+- [ ] Database migration to SQL (MySQL/PostgreSQL)
+- [ ] Web-based interface using Spring Boot
+- [ ] Mobile app for quick registration
+- [ ] QR code generation for attendance
+- [ ] Print registration cards
+- [ ] Email confirmation system
+
+---
+
+## 🎓 Department Information
+
+**Institution**: RGMCET (Rajah Megha Chandra Educational Group)  
+**Location**: Nandyal, Andhra Pradesh  
+**Department**: Computer Science & Engineering (AI & ML)  
+**Academic Year**: 2023-2024  
+**Project Type**: Event Management System
+
+---
+
+## 📞 Support & Contribution
+
+### Report Issues
+If you encounter any bugs or have feature requests, please create an issue in the GitHub repository.
+
+### Contribute
+Contributions are welcome! Please follow these steps:
+1. Fork the repository
+2. Create a feature branch
+3. Commit your changes
+4. Push to the branch
+5. Create a Pull Request
+
+---
+
+## 📄 License
+
+This project is open source and available for academic and personal use.
+
+---
+
+## ✅ Verification Checklist
+
+- ✅ Multi-role registration (Student, Staff, Guest)
+- ✅ Database lookup with auto-fill
+- ✅ Real-time validation
+- ✅ Location-based PIN code system
+- ✅ Admin dashboard with statistics
+- ✅ CSV data export
+- ✅ Professional GUI design
+- ✅ Duplicate prevention
+- ✅ Timestamp logging
+- ✅ Attendance tracking
+
+---
+
+## 🔗 Quick Links
+
+- **GitHub Repository**: [CSE-AIML-RSVP-Manager](https://github.com/yourusername/CSE-AIML-RSVP-Manager)
+- **Live Demo**: [GitHub Pages](https://yourusername.github.io/CSE-AIML-RSVP-Manager)
+- **Institution**: RGMCET, Nandyal
+
+---
+
+## 👨‍💻 Author
+
+**Developed by**: CSE (AI & ML) Department Students  
+**Last Updated**: April 2026  
+**Version**: 2.0 (Production Ready)
+
+---
+
+**Note**: This is an academic project developed for the CSE (AI & ML) Department at RGMCET, Nandyal. It demonstrates complete software development practices including GUI design, database management, data validation, and system analytics.
